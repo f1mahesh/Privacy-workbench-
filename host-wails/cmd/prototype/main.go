@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"html/template"
 	"log"
 	"net/http"
 	"path/filepath"
@@ -37,9 +38,16 @@ func main() {
 
 	http.HandleFunc("/workspace/", func(w http.ResponseWriter, r *http.Request) {
 		id := r.URL.Path[len("/workspace/"):]
-		fmt.Fprintf(w, "<section><h2>Plugin: %s</h2><p>Workspace prototype loaded.</p></section>", id)
+		fmt.Fprint(w, workspaceHTML(id))
 	})
 
 	log.Println("host prototype listening on :8080")
 	log.Fatal(http.ListenAndServe(":8080", nil))
+}
+
+func workspaceHTML(id string) string {
+	return fmt.Sprintf(
+		"<section><h2>Plugin: %s</h2><p>Workspace prototype loaded.</p></section>",
+		template.HTMLEscapeString(id),
+	)
 }
