@@ -1,0 +1,17 @@
+<aside id="plugin-sidebar" class="w-80 border-r border-gray-200">
+  <div class="p-4 font-semibold">Installed Plugins</div>
+  <ul class="divide-y divide-gray-100">
+    {{ range . }}
+    <li>
+      <button
+        class="w-full text-left p-4 hover:bg-gray-50"
+        hx-get="/workspace/{{ .ID }}"
+        hx-target="#workspace"
+        hx-swap="innerHTML">
+        <span class="block text-sm font-medium">{{ .Name }}</span>
+        <span class="block text-xs text-gray-500">{{ .Description }}</span>
+      </button>
+    </li>
+    {{ end }}
+  </ul>
+</aside>
