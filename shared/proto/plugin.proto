@@ -1,0 +1,42 @@
+syntax = "proto3";
+
+package privacy_workbench;
+option go_package = "github.com/f1mahesh/privacy-workbench/shared/proto;proto";
+
+service UtilityPlugin {
+  rpc GetManifest(ManifestRequest) returns (ManifestResponse);
+  rpc ExecuteTask(TaskRequest) returns (TaskResponse);
+  rpc StreamProgress(ProgressRequest) returns (stream ProgressResponse);
+}
+
+message ManifestRequest {}
+
+message ManifestResponse {
+  string plugin_id = 1;
+  string name = 2;
+  string version = 3;
+  string description = 4;
+  string author = 5;
+  string ui_schema = 6;
+}
+
+message TaskRequest {
+  string execution_id = 1;
+  string payload_json = 2;
+}
+
+message TaskResponse {
+  bool success = 1;
+  string message = 2;
+  string output_artifact_path = 3;
+  string error_details = 4;
+}
+
+message ProgressRequest {
+  string execution_id = 1;
+}
+
+message ProgressResponse {
+  int32 percentage = 1;
+  string current_status = 2;
+}

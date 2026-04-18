@@ -1,0 +1,12 @@
+[
+  {
+    "id": "core-csv-merge-v1",
+    "name": "Smart Bucket CSV Merger",
+    "description": "Merge and reconcile large CSV datasets locally"
+  },
+  {
+    "id": "core-pdf-merge-v1",
+    "name": "Secure PDF Combiner",
+    "description": "Merge PDFs offline while minimizing metadata"
+  }
+]
